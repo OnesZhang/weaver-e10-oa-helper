@@ -120,3 +120,496 @@
 .e10-helper-matrix-id--cell:hover {
   background: #e6f4ff;
 }
+
+/*
+ * 测试数据管理页：恢复测试行内操作与选项弹层。
+ * 按钮由 MAIN world 的 inject.js 插入，样式由内容脚本统一提供。
+ * E10 全局样式会重置 input / button 外观，这里全部显式声明，避免开关不可见。
+ */
+.wf-test-list-container:has(.e10-helper-workflowtest-restore) th.ui-table-grid-th-operate::after {
+  content: "操作";
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: #262626;
+}
+td.ui-table-grid-th-operate:has(.e10-helper-workflowtest-restore) {
+  padding-left: 4px !important;
+  padding-right: 4px !important;
+  text-align: center !important;
+}
+.e10-helper-workflowtest-restore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 24px;
+  margin: 0;
+  padding: 0 5px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: #1677ff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.e10-helper-workflowtest-restore:hover {
+  background: #edf4ff;
+  color: #0958d9;
+}
+.e10-helper-workflowtest-restore:active {
+  background: #e1edff;
+}
+.e10-helper-workflowtest-restore.is-open {
+  background: #e8f1ff;
+  border-color: #c6dcff;
+  color: #0958d9;
+}
+.e10-helper-workflowtest-restore:focus-visible {
+  outline: 2px solid #91caff;
+  outline-offset: 1px;
+}
+.e10-helper-workflowtest-restore-icon {
+  display: block;
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+}
+.e10-helper-workflowtest-restore-text {
+  display: inline-block;
+  line-height: 1;
+}
+
+.e10-helper-workflowtest-restore-panel {
+  position: fixed;
+  z-index: 2147483000;
+  box-sizing: border-box;
+  width: 268px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.13), 0 2px 6px rgba(15, 23, 42, 0.06);
+  color: #1f2329;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+  overflow: visible;
+  transform-origin: var(--e10-restore-arrow-x, 50%) 0;
+  animation: e10-restore-panel-in 0.14s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.e10-helper-workflowtest-restore-panel:focus {
+  outline: none;
+}
+.e10-helper-workflowtest-restore-panel[data-placement="top"] {
+  transform-origin: var(--e10-restore-arrow-x, 50%) 100%;
+  animation-name: e10-restore-panel-in-top;
+}
+.e10-helper-workflowtest-restore-panel::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: var(--e10-restore-arrow-x, 24px);
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  background: #fff;
+  border-top: 1px solid #e5e7eb;
+  border-left: 1px solid #e5e7eb;
+  transform: rotate(45deg);
+}
+.e10-helper-workflowtest-restore-panel[data-placement="top"]::before {
+  top: auto;
+  bottom: -5px;
+  border-top: 0;
+  border-left: 0;
+  border-right: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+}
+@keyframes e10-restore-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes e10-restore-panel-in-top {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.e10-helper-workflowtest-restore-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 10px 8px 14px;
+}
+.e10-helper-workflowtest-restore-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: #1f2329;
+}
+.e10-helper-workflowtest-restore-subtitle {
+  margin-top: 2px;
+  color: #8c8c8c;
+  font-size: 11px;
+  line-height: 16px;
+}
+.e10-helper-workflowtest-restore-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  margin: -2px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #8c8c8c;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background 0.12s, color 0.12s;
+}
+.e10-helper-workflowtest-restore-close:hover {
+  background: #f2f3f5;
+  color: #595959;
+}
+.e10-helper-workflowtest-restore-close:focus-visible {
+  outline: 2px solid #91caff;
+  outline-offset: 1px;
+}
+.e10-helper-workflowtest-restore-close svg {
+  display: block;
+  width: 12px;
+  height: 12px;
+}
+
+.e10-helper-workflowtest-restore-body {
+  padding: 2px 8px 8px;
+}
+.e10-helper-workflowtest-restore-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-sizing: border-box;
+  min-height: 34px;
+  padding: 0 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.12s;
+}
+label.e10-helper-workflowtest-restore-row:hover {
+  background: #f7f8fa;
+}
+.e10-helper-workflowtest-restore-row-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.e10-helper-workflowtest-restore-label {
+  color: #262626;
+  font-size: 13px;
+  line-height: 18px;
+}
+.e10-helper-workflowtest-restore-helper {
+  margin-top: 1px;
+  color: #a0a4ab;
+  font-size: 11px;
+  line-height: 15px;
+}
+
+.e10-helper-workflowtest-restore-switch {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 20px;
+  cursor: pointer;
+}
+.e10-helper-workflowtest-restore-switch input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.e10-helper-workflowtest-restore-switch input:disabled {
+  cursor: not-allowed;
+}
+.e10-helper-workflowtest-restore-track {
+  display: block;
+  box-sizing: border-box;
+  width: 34px;
+  height: 20px;
+  border-radius: 999px;
+  background: #d0d3d9;
+  transition: background 0.18s;
+}
+.e10-helper-workflowtest-restore-track::after {
+  content: "";
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0 2px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.e10-helper-workflowtest-restore-switch input:checked + .e10-helper-workflowtest-restore-track {
+  background: #1677ff;
+}
+.e10-helper-workflowtest-restore-switch input:checked + .e10-helper-workflowtest-restore-track::after {
+  transform: translateX(14px);
+}
+.e10-helper-workflowtest-restore-switch input:focus-visible + .e10-helper-workflowtest-restore-track {
+  outline: 2px solid #91caff;
+  outline-offset: 1px;
+}
+.e10-helper-workflowtest-restore-switch input:disabled + .e10-helper-workflowtest-restore-track {
+  opacity: 0.45;
+}
+
+.e10-helper-workflowtest-restore-children {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 6px 4px 20px;
+}
+.e10-helper-workflowtest-restore-check {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-sizing: border-box;
+  height: 24px;
+  padding: 0 6px 0 3px;
+  border-radius: 5px;
+  color: #595959;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.12s, color 0.12s;
+}
+.e10-helper-workflowtest-restore-check:hover {
+  background: #f5f7fa;
+}
+.e10-helper-workflowtest-restore-check input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.e10-helper-workflowtest-restore-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border: 1px solid #cfd3d9;
+  border-radius: 3px;
+  background: #fff;
+  transition: background 0.12s, border-color 0.12s;
+}
+.e10-helper-workflowtest-restore-box svg {
+  display: block;
+  width: 10px;
+  height: 10px;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.e10-helper-workflowtest-restore-check input:checked + .e10-helper-workflowtest-restore-box {
+  background: #1677ff;
+  border-color: #1677ff;
+}
+.e10-helper-workflowtest-restore-check input:checked + .e10-helper-workflowtest-restore-box svg {
+  opacity: 1;
+}
+.e10-helper-workflowtest-restore-check input:focus-visible + .e10-helper-workflowtest-restore-box {
+  outline: 2px solid #91caff;
+  outline-offset: 1px;
+}
+.e10-helper-workflowtest-restore-children.is-disabled .e10-helper-workflowtest-restore-check {
+  color: #aeb2b9;
+  cursor: not-allowed;
+}
+.e10-helper-workflowtest-restore-children.is-disabled .e10-helper-workflowtest-restore-check:hover {
+  background: transparent;
+}
+.e10-helper-workflowtest-restore-children.is-disabled input:checked + .e10-helper-workflowtest-restore-box {
+  background: #c9cfd8;
+  border-color: #c9cfd8;
+}
+.e10-helper-workflowtest-restore-children.is-disabled input:not(:checked) + .e10-helper-workflowtest-restore-box {
+  background: #f5f6f8;
+  border-color: #e5e6eb;
+}
+
+.e10-helper-workflowtest-restore-divider {
+  height: 1px;
+  margin: 4px 6px;
+  background: #f0f1f3;
+}
+.e10-helper-workflowtest-restore-mode-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 38px;
+  padding: 0 6px;
+}
+.e10-helper-workflowtest-restore-segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 7px;
+  background: #f2f3f5;
+}
+.e10-helper-workflowtest-restore-segmented button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #595959;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background 0.12s, color 0.12s, box-shadow 0.12s;
+}
+.e10-helper-workflowtest-restore-segmented button:hover {
+  color: #262626;
+}
+.e10-helper-workflowtest-restore-segmented button.is-active {
+  background: #fff;
+  color: #1677ff;
+  font-weight: 500;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+.e10-helper-workflowtest-restore-segmented button:focus-visible {
+  outline: 2px solid #91caff;
+  outline-offset: 1px;
+}
+
+.e10-helper-workflowtest-restore-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px 10px 12px;
+  border-top: 1px solid #f0f1f3;
+}
+.e10-helper-workflowtest-restore-reset {
+  height: 26px;
+  margin: 0;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #8c8c8c;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.e10-helper-workflowtest-restore-reset:hover {
+  color: #1677ff;
+}
+.e10-helper-workflowtest-restore-reset:focus-visible {
+  outline: 2px solid #91caff;
+  outline-offset: 1px;
+}
+.e10-helper-workflowtest-restore-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.e10-helper-workflowtest-restore-cancel,
+.e10-helper-workflowtest-restore-confirm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 28px;
+  margin: 0;
+  padding: 0 11px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+.e10-helper-workflowtest-restore-cancel {
+  border: 1px solid #d9d9d9;
+  background: #fff;
+  color: #595959;
+}
+.e10-helper-workflowtest-restore-cancel:hover {
+  background: #f5f5f5;
+  color: #262626;
+}
+.e10-helper-workflowtest-restore-confirm {
+  border: 1px solid #1677ff;
+  background: #1677ff;
+  color: #fff;
+  font-weight: 500;
+}
+.e10-helper-workflowtest-restore-confirm:hover {
+  border-color: #0958d9;
+  background: #0958d9;
+}
+.e10-helper-workflowtest-restore-cancel:focus-visible,
+.e10-helper-workflowtest-restore-confirm:focus-visible {
+  outline: 2px solid #91caff;
+  outline-offset: 1px;
+}

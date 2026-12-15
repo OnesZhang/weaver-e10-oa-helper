@@ -77,9 +77,29 @@
       .catch((err) => E10Utils.log('矩阵 ID 授权失败', err));
   }
 
+  /**
+   * 测试数据管理页的「恢复测试」按钮同样由 MAIN world 的 inject.js 实现：
+   * 它要读行组件 React fiber 中的 workflowId / requestId / creator.userId。
+   * content.js 只负责按已配置 OA 地址授权。
+   */
+  function notifyWorkflowTestRestore(enabled) {
+    window.postMessage({
+      type: 'E10_HELPER_INJECT',
+      action: 'enableWorkflowTestRestore',
+      enabled: !!enabled
+    }, '*');
+  }
+
+  function refreshWorkflowTestRestoreAuthorization() {
+    E10Utils.getOaBaseUrls()
+      .then((urls) => notifyWorkflowTestRestore(!!E10Utils.findOaEntry(urls, window.location.href)))
+      .catch((err) => E10Utils.log('恢复测试授权失败', err));
+  }
+
   window.addEventListener('message', (event) => {
     if (event.source !== window || event.data?.type !== 'E10_HELPER_MATRIX_READY') return;
     refreshMatrixIdAuthorization();
+    refreshWorkflowTestRestoreAuthorization();
   });
 
   // --- 非生产环境全屏柔光边框 ---
@@ -771,6 +791,7 @@
     }
     if (area === 'local' && changes.oaBaseUrls) {
       refreshMatrixIdAuthorization();
+      refreshWorkflowTestRestoreAuthorization();
     }
   });
 
@@ -790,6 +811,7 @@
 
     // 与 Show Console 无关：命中已配置 OA 地址就启用矩阵 ID 显示
     notifyMatrixIdHelper(isOaPage);
+    notifyWorkflowTestRestore(isOaPage);
 
     if (showConsole && isOaPage) {
       if (!hasConsoleParam()) {
